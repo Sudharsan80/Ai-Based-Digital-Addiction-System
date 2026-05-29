@@ -1,0 +1,3227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Addiction EWS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Firebase SDK -->
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js';
+      import { getDatabase, ref, onValue, set } from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js';
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAViZPdp25eDbsKvfMWwZK6cPvB3Ltv7Ss",
+        authDomain: "digital-addiction-system.firebaseapp.com",
+        projectId: "digital-addiction-system",
+        storageBucket: "digital-addiction-system.firebasestorage.app",
+        messagingSenderId: "410552912800",
+        appId: "1:410552912800:web:45260f879714596e34b2c5",
+        measurementId: "G-WHPZH83RE5",
+        databaseURL: "https://digital-addiction-system-default-rtdb.asia-southeast1.firebasedatabase.app/"
+      };
+
+      window.db = getDatabase(initializeApp(firebaseConfig));
+      window.ref = ref;
+      window.onValue = onValue;
+      window.set = set;
+    </script>
+  </head>
+  <body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <!-- PASSWORD MODAL -->
+    <div
+      id="pw-overlay"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 22, 35, 0.4);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        backdrop-filter: blur(6px);
+      "
+    >
+      <div
+        style="
+          background: #ffffff;
+          border: 1.5px solid var(--border);
+          border-radius: 20px;
+          width: 100%;
+          max-width: 340px;
+          padding: 2rem;
+          animation: scaleIn 0.2s ease;
+          box-shadow: 0 20px 60px rgba(15, 22, 35, 0.15);
+        "
+      >
+        <div
+          id="pw-avatar"
+          style="
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+            margin: 0 auto 1rem;
+          "
+        ></div>
+        <div
+          id="pw-title"
+          style="
+            font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4px;
+            color: var(--text);
+          "
+        ></div>
+        <div
+          style="
+            font-size: 12px;
+            color: var(--text2);
+            text-align: center;
+            margin-bottom: 1.5rem;
+          "
+        >
+          Enter your password to continue
+        </div>
+        <div style="position: relative; margin-bottom: 10px">
+          <input
+            id="pw-input"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            style="
+              width: 100%;
+              padding: 11px 40px 11px 14px;
+              background: var(--bg);
+              border: 1.5px solid var(--border);
+              border-radius: 12px;
+              color: var(--text);
+              font-size: 14px;
+              font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+              outline: none;
+              transition: border 0.2s;
+            "
+            onfocus="this.style.borderColor = '#93c5fd'"
+            onblur="this.style.borderColor = 'var(--border)'"
+            onkeydown="if (event.key === 'Enter') submitPw();"
+          />
+          <span
+            onclick="togglePwVis()"
+            style="
+              position: absolute;
+              right: 12px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+              color: var(--text3);
+              font-size: 16px;
+            "
+            id="pw-eye"
+            >👁 </span
+          >
+        </div>
+        <div
+          id="pw-error"
+          style="
+            display: none;
+            font-size: 12px;
+            color: #991b1b;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+          "
+        >
+          ❌ Wrong password. Try again.
+        </div>
+        <button
+          onclick="submitPw()"
+          style="
+            width: 100%;
+            padding: 11px;
+            background: #2563eb;
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+          "
+          onmouseover="this.style.background = '#1d4ed8'"
+          onmouseout="this.style.background = '#2563eb'"
+        >
+          Login →
+        </button>
+        <button
+          onclick="closePw()"
+          style="
+            width: 100%;
+            padding: 10px;
+            background: none;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            color: var(--text2);
+            font-size: 13px;
+            cursor: pointer;
+            font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+            transition: all 0.2s;
+          "
+          onmouseover="this.style.background = 'var(--bg)'"
+          onmouseout="this.style.background = 'none'"
+        >
+          Cancel
+        </button>
+        <div
+          style="
+            margin-top: 14px;
+            padding: 10px 12px;
+            background: var(--bg);
+            border-radius: 10px;
+            font-size: 11px;
+            color: var(--text3);
+            text-align: center;
+            border: 1px solid var(--border);
+          "
+        >
+          🔑 Hint — Parent: <span style="color: #2563eb">parent123</span> ·
+          Teen: <span style="color: #7c3aed">teen2009</span> · Child:
+          <span style="color: #059669">child456</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="pg-login" class="pg on">
+      <div class="login-wrap">
+        <div class="login-box">
+          <div class="login-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M12 8v4"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </div>
+          <div class="login-title">Digital Addiction EWS</div>
+          <div class="login-sub">
+            Early Warning System — protect your family's screen health
+          </div>
+          <button
+            class="g-btn"
+            onclick="
+              show('pg-popup');
+              setTimeout(initGLogin, 50);
+            "
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
+            </svg>
+            Continue with Google
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE ACCOUNT PICKER POPUP -->
+    <div id="pg-popup" class="pg">
+      <div
+        class="popup-bg"
+        style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px)"
+      >
+        <div
+          class="g-popup"
+          style="
+            max-width: 400px;
+            border-radius: 28px;
+            padding: 0;
+            overflow: hidden;
+          "
+        >
+          <!-- Google header -->
+          <div
+            style="
+              padding: 28px 32px 16px;
+              text-align: center;
+              border-bottom: 1px solid #f0f0f0;
+            "
+          >
+            <svg
+              height="24"
+              viewBox="0 0 74 24"
+              xmlns="http://www.w3.org/2000/svg"
+              style="margin-bottom: 16px"
+            >
+              <path
+                d="M9.24 8.19v2.46h5.88c-.24 1.42-1.72 4.15-5.88 4.15C5.38 14.8 2.8 12.16 2.8 8.9s2.58-5.9 6.44-5.9c2.03 0 3.39.87 4.17 1.61l2.83-2.73C14.45.89 11.97 0 9.24 0 4.14 0 0 4.14 0 8.9s4.14 8.9 9.24 8.9c5.33 0 8.87-3.75 8.87-9.03 0-.6-.07-1.07-.15-1.58H9.24z"
+                fill="#4285F4"
+              />
+              <path
+                d="M63.6 2.18v2.66h-1.82v2.62h1.82v5.33c0 2.27 1.09 3.62 3.61 3.62.98 0 2.13-.28 2.76-.77l-.75-2.46c-.55.33-1.12.46-1.54.46-.7 0-1.28-.21-1.28-1.38V7.46h2.95V4.84h-2.95V2.18h-2.8z"
+                fill="#4285F4"
+              />
+              <path
+                d="M55.84 4.55c-1.04 0-1.97.37-2.66 1.08V4.84h-2.8v11.3h2.8v-6.28c0-1.19.56-2.26 1.82-2.26 1.31 0 1.85 1.01 1.85 2.24v6.3h2.8V9.13c0-2.7-1.59-4.58-3.81-4.58z"
+                fill="#4285F4"
+              />
+              <path
+                d="M44.5 4.55c-3.24 0-5.56 2.45-5.56 5.84 0 3.43 2.34 5.84 5.56 5.84 3.21 0 5.56-2.41 5.56-5.84 0-3.39-2.35-5.84-5.56-5.84zm0 2.62c1.6 0 2.71 1.24 2.71 3.22s-1.11 3.22-2.71 3.22c-1.61 0-2.71-1.24-2.71-3.22s1.1-3.22 2.71-3.22z"
+                fill="#4285F4"
+              />
+              <path
+                d="M28.25 4.55c-3.24 0-5.56 2.45-5.56 5.84 0 3.43 2.34 5.84 5.56 5.84 3.21 0 5.56-2.41 5.56-5.84 0-3.39-2.35-5.84-5.56-5.84zm0 2.62c1.6 0 2.71 1.24 2.71 3.22s-1.11 3.22-2.71 3.22c-1.61 0-2.71-1.24-2.71-3.22s1.1-3.22 2.71-3.22z"
+                fill="#EA4335"
+              />
+              <path
+                d="M35.26 4.84v11.3h2.8V9.86c0-1.19.56-2.26 1.82-2.26 1.31 0 1.85 1.01 1.85 2.24v6.3h2.8V9.13c0-2.7-1.59-4.58-3.81-4.58-1.04 0-1.97.37-2.66 1.08V4.84h-2.8z"
+                fill="#34A853"
+              />
+            </svg>
+            <div
+              style="
+                font-size: 20px;
+                font-weight: 400;
+                color: #202124;
+                margin-bottom: 4px;
+                font-family: &quot;Google Sans&quot;, Roboto, sans-serif;
+              "
+            >
+              Choose an account
+            </div>
+            <div
+              style="
+                font-size: 13px;
+                color: #5f6368;
+                font-family: Roboto, sans-serif;
+              "
+            >
+              to continue to Digital Addiction EWS
+            </div>
+          </div>
+
+          <!-- Account picker list -->
+          <div id="g-step-email">
+            <div
+              class="g-account"
+              onclick="pickAccount('priya.murugan@gmail.com')"
+            >
+              <div class="gav" style="background: #e8f0fe; color: #1a73e8">
+                PM
+              </div>
+              <div>
+                <div class="gname">Priya Murugan</div>
+                <div class="gemail">priya.murugan@gmail.com</div>
+              </div>
+            </div>
+            <div
+              class="g-account"
+              onclick="pickAccount('arjun.m2009@gmail.com')"
+            >
+              <div class="gav" style="background: #f3e8ff; color: #7c3aed">
+                AM
+              </div>
+              <div>
+                <div class="gname">Arjun Murugan</div>
+                <div class="gemail">arjun.m2009@gmail.com</div>
+              </div>
+            </div>
+            <div
+              class="g-account"
+              onclick="pickAccount('meera.murugan@gmail.com')"
+            >
+              <div class="gav" style="background: #d1fae5; color: #059669">
+                MM
+              </div>
+              <div>
+                <div class="gname">Meera Murugan</div>
+                <div class="gemail">meera.murugan@gmail.com</div>
+              </div>
+            </div>
+            <div
+              style="
+                padding: 10px 20px;
+                display: flex;
+                justify-content: flex-end;
+                border-top: 1px solid #f0f0f0;
+              "
+            >
+              <button
+                onclick="show('pg-login')"
+                style="
+                  padding: 8px 20px;
+                  border: none;
+                  background: none;
+                  color: #1a73e8;
+                  font-size: 13px;
+                  font-weight: 500;
+                  cursor: pointer;
+                  border-radius: 4px;
+                  font-family: Roboto, sans-serif;
+                "
+                onmouseover="this.style.background = '#f8f9fa'"
+                onmouseout="this.style.background = 'none'"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Password step (shown after picking an account) -->
+          <div id="g-step-pw" style="display: none; padding: 20px 40px 24px">
+            <div
+              id="g-acc-pill"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 14px;
+                border: 1px solid #dadce0;
+                border-radius: 20px;
+                width: fit-content;
+                margin: 0 auto 24px;
+                cursor: pointer;
+                font-family: Roboto, sans-serif;
+              "
+              onclick="gPwBack()"
+            >
+              <div
+                id="g-acc-av"
+                style="
+                  width: 28px;
+                  height: 28px;
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 11px;
+                  font-weight: 700;
+                  font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                "
+              ></div>
+              <span
+                id="g-acc-name"
+                style="font-size: 14px; color: #202124"
+              ></span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#5f6368"
+                stroke-width="2"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+
+            <div
+              style="
+                font-size: 20px;
+                font-weight: 400;
+                color: #202124;
+                text-align: center;
+                margin-bottom: 6px;
+                font-family: &quot;Google Sans&quot;, Roboto, sans-serif;
+              "
+            >
+              Welcome
+            </div>
+            <div
+              id="g-welcome-email"
+              style="
+                font-size: 14px;
+                color: #5f6368;
+                text-align: center;
+                margin-bottom: 22px;
+                font-family: Roboto, sans-serif;
+              "
+            ></div>
+
+            <div style="position: relative; margin-bottom: 6px">
+              <input
+                id="g-pw-input"
+                type="password"
+                placeholder=" "
+                autocomplete="current-password"
+                style="
+                  width: 100%;
+                  padding: 14px 44px 6px 14px;
+                  border: 1px solid #dadce0;
+                  border-radius: 4px;
+                  font-size: 16px;
+                  font-family: Roboto, sans-serif;
+                  color: #202124;
+                  outline: none;
+                  background: #fff;
+                  transition: border 0.2s;
+                "
+                onfocus="
+                  this.style.borderColor = '#1a73e8';
+                  this.style.borderWidth = '2px';
+                  document.getElementById('g-pw-label').style.color = '#1a73e8';
+                "
+                onblur="
+                  this.style.borderColor = '#dadce0';
+                  this.style.borderWidth = '1px';
+                  document.getElementById('g-pw-label').style.color = '#5f6368';
+                "
+                onkeydown="if (event.key === 'Enter') gPwNext();"
+              />
+              <label
+                id="g-pw-label"
+                style="
+                  position: absolute;
+                  left: 14px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  font-size: 16px;
+                  color: #5f6368;
+                  pointer-events: none;
+                  transition: all 0.15s;
+                  font-family: Roboto, sans-serif;
+                  background: #fff;
+                  padding: 0 2px;
+                "
+                >Enter your password</label
+              >
+              <span
+                id="g-pw-eye"
+                onclick="toggleGPwVis()"
+                style="
+                  position: absolute;
+                  right: 12px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  cursor: pointer;
+                  font-size: 14px;
+                  color: #5f6368;
+                "
+                >👁</span
+              >
+            </div>
+            <div
+              id="g-pw-err"
+              style="
+                display: none;
+                font-size: 12px;
+                color: #d93025;
+                margin-bottom: 8px;
+                font-family: Roboto, sans-serif;
+              "
+            >
+              ❌ Wrong password. Try again.
+            </div>
+            <div
+              style="
+                font-size: 13px;
+                color: #1a73e8;
+                margin-bottom: 24px;
+                cursor: pointer;
+                font-family: Roboto, sans-serif;
+              "
+            >
+              Forgot password?
+            </div>
+
+            <div
+              style="
+                font-size: 11px;
+                color: #5f6368;
+                padding: 10px;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 24px;
+                font-family: Roboto, sans-serif;
+                text-align: center;
+              "
+            >
+              🔑 Hint — Parent: <span style="color: #1a73e8">parent123</span> ·
+              Teen: <span style="color: #7c3aed">teen2009</span> · Child:
+              <span style="color: #059669">child456</span>
+            </div>
+
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <button
+                onclick="gPwBack()"
+                style="
+                  padding: 10px 24px;
+                  border: none;
+                  background: none;
+                  color: #1a73e8;
+                  font-size: 14px;
+                  font-weight: 500;
+                  cursor: pointer;
+                  border-radius: 4px;
+                  font-family: Roboto, sans-serif;
+                "
+                onmouseover="this.style.background = '#f8f9fa'"
+                onmouseout="this.style.background = 'none'"
+              >
+                ← Back
+              </button>
+              <button
+                onclick="gPwNext()"
+                style="
+                  padding: 10px 24px;
+                  background: #1a73e8;
+                  color: #fff;
+                  border: none;
+                  border-radius: 4px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  cursor: pointer;
+                  font-family: Roboto, sans-serif;
+                  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+                "
+                onmouseover="this.style.background = '#1765cc'"
+                onmouseout="this.style.background = '#1a73e8'"
+              >
+                Sign in
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              padding: 10px 32px 16px;
+              font-size: 11px;
+              color: #5f6368;
+              border-top: 1px solid #f0f0f0;
+              text-align: center;
+              font-family: Roboto, sans-serif;
+            "
+          >
+            Google will share your name, email and profile picture with this
+            app.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKING -->
+    <div id="pg-checking" class="pg">
+      <div class="checking-wrap">
+        <div style="margin-bottom: 20px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M12 8v4"></path>
+            <path d="M12 16h.01"></path>
+          </svg>
+        </div>
+        <div
+          style="
+            font-size: 16px;
+            font-weight: 600;
+            font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+          "
+        >
+          <span class="pulse-dot"></span>Signing you in...
+        </div>
+        <div style="font-size: 13px; color: var(--text2)" id="ck-email"></div>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="pg-app" class="pg">
+      <div class="app-wrapper">
+        <!-- NEW SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-nav">
+            <div class="sidebar-item active" data-tab="dash" onclick="swTab('dash', this)">
+              <i data-lucide="activity"></i>
+              <span>Dashboard</span>
+            </div>
+            <div class="sidebar-item" data-tab="risk" onclick="swTab('risk', this)">
+              <i data-lucide="alert-triangle"></i>
+              <span>Risk Analysis</span>
+            </div>
+            <div class="sidebar-item" data-tab="night" onclick="swTab('night', this)" id="night-sidebar">
+              <i data-lucide="moon"></i>
+              <span>Night Monitor</span>
+            </div>
+            <div class="sidebar-item" data-tab="hist" onclick="swTab('hist', this)">
+              <i data-lucide="calendar"></i>
+              <span>History</span>
+            </div>
+            <div class="sidebar-item" data-tab="limits" onclick="swTab('limits', this)">
+              <i data-lucide="sliders"></i>
+              <span>Settings</span>
+            </div>
+          </div>
+        </aside>
+
+        <main class="app-main">
+          <div class="topbar">
+            <div class="topbar-left">
+              <button class="notif-bell" onclick="toggleSidebar()" title="Menu">
+                <i data-lucide="menu" class="lucide-icon"></i>
+              </button>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <div class="brand-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M12 8v4"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                </div>
+                <span class="brand-name">EWS</span>
+                <span id="rbadge" class="role-chip"></span>
+              </div>
+            </div>
+            <div class="topbar-right">
+              <div class="topbar-actions">
+                <button class="notif-bell" id="notif-bell" onclick="toggleNotifs()" title="Notifications">
+                  <i data-lucide="bell"></i>
+                  <span class="notif-badge">3</span>
+                </button>
+                <div class="notif-dropdown" id="notif-dropdown">
+                  <div class="notif-item unread" data-tab="limits" data-scroll="lock-btn-arjun" onclick="handleNotifClick(this)">
+                    <div class="notif-title">Arjun exceeded daily limit</div>
+                    <div class="notif-time">2 min ago</div>
+                  </div>
+                  <div class="notif-item" data-tab="night" onclick="handleNotifClick(this)">
+                    <div class="notif-title">Night usage detected</div>
+                    <div class="notif-time">1 hour ago</div>
+                  </div>
+                  <div class="notif-item" data-tab="risk" onclick="handleNotifClick(this)">
+                    <div class="notif-title">Risk score increased</div>
+                    <div class="notif-time">Yesterday</div>
+                  </div>
+                </div>
+              </div>
+              <div class="user-menu">
+                <div class="user-pill" id="user-pill" onclick="toggleDD()">
+                  <div class="user-av" id="uav"></div>
+                  <span class="user-nm" id="uname"></span>
+                  <svg
+                    class="chevron"
+                    id="chev"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </div>
+                <div class="dropdown" id="dd-menu">
+                  <div class="dd-head">
+                    <div class="dd-name" id="dd-name"></div>
+                    <div class="dd-email" id="dd-email"></div>
+                  </div>
+                  <button class="dd-item" onclick="switchAcc()">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                    Switch account
+                  </button>
+                  <button class="dd-item danger" onclick="logout()">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"
+                      />
+                    </svg>
+                    Sign out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+      <div class="tab-row">
+        <div class="tab on" onclick="swTab('dash', this)">Dashboard</div>
+        <div class="tab" onclick="swTab('risk', this)">Risk check</div>
+        <div class="tab" id="night-tab" onclick="swTab('night', this)">
+          Night monitor
+        </div>
+        <div class="tab" onclick="swTab('limits', this)">Limits</div>
+        <div class="tab" onclick="swTab('hist', this)">History</div>
+      </div>
+
+      <div id="tc-dash" class="tc on">
+        <div id="dash-alert"></div>
+        <!-- PRO STATS CARDS -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+          <div class="card-pro">
+            <i data-lucide="clock" class="lucide"></i>
+            <div class="card-content">
+              <div class="card-value" id="d-t">5.2h</div>
+              <div class="card-label">Today</div>
+              <div class="card-progress"><div class="card-progress-fill" id="d-t-progress" style="width: 52%"></div></div>
+              <div class="card-trend trend-up">
+                <span class="trend-icon">↑</span>
+                <span>12%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-pro">
+            <i data-lucide="smartphone-charging" class="lucide"></i>
+            <div class="card-content">
+              <div class="card-value" id="d-u">38</div>
+              <div class="card-label">Unlocks</div>
+              <div class="card-progress"><div class="card-progress-fill" id="d-u-progress" style="width: 38%"></div></div>
+              <div class="card-trend trend-down">
+                <span class="trend-icon">↓</span>
+                <span>5%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-pro">
+            <i data-lucide="shield" class="lucide"></i>
+            <div class="card-content">
+              <div class="card-value" id="d-r">64%</div>
+              <div class="card-label">Parent Limit</div>
+              <div class="card-progress"><div class="card-progress-fill" id="d-r-progress" style="width: 64%"></div></div>
+              <div class="card-trend trend-up">
+                <span class="trend-icon">↑</span>
+                <span>3%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <i data-lucide="moon"></i>
+            Sleep Quality Score
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);">
+            <div>
+              <div class="card-value" id="d-sleep-score">100</div>
+              <div style="font-size: 12px; color: var(--text3); margin-bottom: var(--spacing-xs);">Based on night usage</div>
+            </div>
+            <div id="d-sleep-category" class="badge" style="font-size: 13px; padding: 6px 12px;">
+              Excellent
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <i data-lucide="trending-up"></i>
+            Tomorrow Risk Prediction
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);">
+            <div>
+              <div class="card-value" id="d-predict-score">42%</div>
+              <div style="font-size: 12px; color: var(--text3); margin-bottom: var(--spacing-xs);">AI-style forecast from today's behavior</div>
+            </div>
+            <div id="d-predict-level" class="badge" style="font-size: 13px; padding: 6px 12px;">
+              Moderate
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 2px;
+          "
+        >
+          <span>Risk level</span
+          ><span id="d-rl" style="color: var(--amber)">Moderate</span>
+        </div>
+        <div class="rb">
+          <div
+            class="rf"
+            id="d-rf"
+            style="width: 64%; background: var(--amber)"
+          ></div>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--text3);
+            margin-bottom: 16px;
+          "
+        >
+          <span>Low</span><span>High</span>
+        </div>
+        <div id="parent-kids" style="display: none">
+          <div
+            style="
+              font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+              font-size: 13px;
+              font-weight: 600;
+              margin-bottom: 10px;
+            "
+          >
+            Children monitored
+          </div>
+          <div
+            class="lc"
+            style="cursor: pointer"
+            onclick="swTab('night', document.querySelectorAll('.tab')[2])"
+          >
+            <div>
+              <div class="ln">Arjun (15)</div>
+              <div class="ls">Teen · 6.1h today · 2:18 AM last night</div>
+            </div>
+            <span
+              class="badge"
+              style="
+                background: rgba(239, 68, 68, 0.12);
+                color: var(--red2);
+                border: 1px solid rgba(239, 68, 68, 0.2);
+              "
+              >High</span
+            >
+          </div>
+          <div
+            class="lc"
+            style="cursor: pointer"
+            onclick="swTab('night', document.querySelectorAll('.tab')[2])"
+          >
+            <div>
+              <div class="ln">Meera (9)</div>
+              <div class="ls">Child · 2.4h today · slept 10:24 PM</div>
+            </div>
+            <span
+              class="badge"
+              style="
+                background: rgba(16, 185, 129, 0.12);
+                color: var(--green);
+                border: 1px solid rgba(16, 185, 129, 0.2);
+              "
+              >Low</span
+            >
+          </div>
+          <button
+            class="action"
+            onclick="swTab('night', document.querySelectorAll('.tab')[2])"
+          >
+            View night monitor →
+          </button>
+        </div>
+      </div>
+
+      <div id="tc-risk" class="tc">
+        <div style="font-size: 12px; color: var(--text2); margin-bottom: 14px">
+          Behavior-based detection — no manual age entry needed.
+        </div>
+        <div class="sr">
+          <span class="sl2">Screen time (h/day)</span
+          ><input
+            type="range"
+            min="0"
+            max="12"
+            step="1"
+            value="5"
+            id="r1"
+            oninput="calcR()"
+          /><span class="sv2" id="v1">5</span>
+        </div>
+        <div class="sr">
+          <span class="sl2">Unlocks / day</span
+          ><input
+            type="range"
+            min="0"
+            max="150"
+            step="1"
+            value="38"
+            id="r2"
+            oninput="calcR()"
+          /><span class="sv2" id="v2">38</span>
+        </div>
+        <div class="sr">
+          <span class="sl2">Late-night %</span
+          ><input
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="30"
+            id="r3"
+            oninput="calcR()"
+          /><span class="sv2" id="v3">30</span>%
+        </div>
+        <div class="sr">
+          <span class="sl2">Social media %</span
+          ><input
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="45"
+            id="r4"
+            oninput="calcR()"
+          /><span class="sv2" id="v4">45</span>%
+        </div>
+        <div class="sr">
+          <span class="sl2">Gaming %</span
+          ><input
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="20"
+            id="r5"
+            oninput="calcR()"
+          /><span class="sv2" id="v5">20</span>%
+        </div>
+        <div id="risk-out" style="margin-top: 14px"></div>
+      </div>
+
+      <div id="tc-night" class="tc"><div id="night-content"></div></div>
+
+      <div id="tc-limits" class="tc">
+        <div id="lim-p" style="display: none">
+          <!-- Child selector tabs -->
+          <div class="ctabs" style="margin-bottom: 16px">
+            <div class="ctab on" id="lp-tab-arjun" onclick="lpSwitch('arjun')">
+              <div class="cn">Arjun</div>
+              <div class="cs">Teen · 15 yrs</div>
+            </div>
+            <div class="ctab" id="lp-tab-meera" onclick="lpSwitch('meera')">
+              <div class="cn">Meera</div>
+              <div class="cs">Child · 9 yrs</div>
+            </div>
+          </div>
+
+          <!-- ARJUN PANEL -->
+          <div id="lp-arjun">
+            <!-- Lock Now Banner -->
+            <div
+              id="lock-banner-arjun"
+              style="display: none"
+              class="ab ad"
+              style="font-weight: 600"
+            >
+              🔒 Arjun's device is currently locked by you.
+            </div>
+
+            <!-- Daily Limit Slider -->
+            <div class="card">
+              <div class="card-title">🕒 Daily screen limit — Arjun</div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 8px;
+                "
+              >
+                <input
+                  type="range"
+                  min="0"
+                  max="10"
+                  step="0.5"
+                  value="4"
+                  id="arjun-limit-slider"
+                  oninput="updateLimitDisplay('arjun')"
+                />
+                <span
+                  id="arjun-limit-val"
+                  style="
+                    font-size: 18px;
+                    font-weight: 800;
+                    color: var(--accent);
+                    min-width: 48px;
+                    text-align: right;
+                    font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                  "
+                  >4 h</span
+                >
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                Current usage today:
+                <span style="color: var(--red2); font-weight: 700">6.1h</span> —
+                over limit
+              </div>
+              <button
+                class="action"
+                style="margin-top: 10px"
+                onclick="saveLimitAlert('Arjun')"
+              >
+                Save limit →
+              </button>
+            </div>
+
+            <!-- App Category Blocks -->
+            <div class="card">
+              <div class="card-title">📱 App category controls — Arjun</div>
+              <div id="app-controls-arjun"></div>
+            </div>
+
+            <!-- Night Block -->
+            <div class="card">
+              <div class="card-title">🌙 Night block settings — Arjun</div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: 12px;
+                "
+              >
+                <span style="font-size: 13px; color: var(--text2)"
+                  >Enable night block</span
+                >
+                <label class="toggle-sw"
+                  ><input
+                    type="checkbox"
+                    id="night-toggle-arjun"
+                    checked
+                    onchange="toggleNightUI('arjun')" /><span
+                    class="toggle-knob"
+                  ></span
+                ></label>
+              </div>
+              <div id="night-time-arjun">
+                <div
+                  style="
+                    display: flex;
+                    gap: 12px;
+                    align-items: center;
+                    margin-bottom: 8px;
+                  "
+                >
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-size: 11px;
+                        color: var(--text3);
+                        margin-bottom: 4px;
+                      "
+                    >
+                      Block from
+                    </div>
+                    <select
+                      id="night-from-arjun"
+                      style="
+                        width: 100%;
+                        padding: 8px 10px;
+                        background: var(--bg);
+                        border: 1.5px solid var(--border);
+                        border-radius: 10px;
+                        font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                        font-size: 13px;
+                        color: var(--text);
+                      "
+                    >
+                      <option value="21">9 PM</option>
+                      <option value="22" selected>10 PM</option>
+                      <option value="23">11 PM</option>
+                      <option value="0">12 AM</option>
+                    </select>
+                  </div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-size: 11px;
+                        color: var(--text3);
+                        margin-bottom: 4px;
+                      "
+                    >
+                      Until
+                    </div>
+                    <select
+                      id="night-to-arjun"
+                      style="
+                        width: 100%;
+                        padding: 8px 10px;
+                        background: var(--bg);
+                        border: 1.5px solid var(--border);
+                        border-radius: 10px;
+                        font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                        font-size: 13px;
+                        color: var(--text);
+                      "
+                    >
+                      <option value="5">5 AM</option>
+                      <option value="6" selected>6 AM</option>
+                      <option value="7">7 AM</option>
+                      <option value="8">8 AM</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="action" onclick="saveNightAlert('Arjun')">
+                  Save night block →
+                </button>
+              </div>
+            </div>
+
+            <!-- Break Reminder -->
+            <div class="card">
+              <div class="card-title">🔔 Break reminder — Arjun</div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 8px;
+                "
+              >
+                <span style="font-size: 13px; color: var(--text2)"
+                  >Remind every</span
+                >
+                <select
+                  id="break-arjun"
+                  style="
+                    padding: 7px 10px;
+                    background: var(--bg);
+                    border: 1.5px solid var(--border);
+                    border-radius: 10px;
+                    font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                    font-size: 13px;
+                    color: var(--text);
+                  "
+                >
+                  <option value="30">30 mins</option>
+                  <option value="45" selected>45 mins</option>
+                  <option value="60">1 hour</option>
+                  <option value="90">1.5 hours</option>
+                </select>
+              </div>
+              <button class="action" onclick="saveBreakAlert('Arjun')">
+                Save reminder →
+              </button>
+            </div>
+
+            <!-- Emergency Lock -->
+            <div
+              class="card"
+              style="
+                border-color: rgba(220, 38, 38, 0.25);
+                background: rgba(254, 242, 242, 0.4);
+              "
+            >
+              <div class="card-title" style="color: var(--red)">
+                âš¡ Emergency control
+              </div>
+              <p
+                style="
+                  font-size: 12px;
+                  color: var(--text2);
+                  margin-bottom: 12px;
+                "
+              >
+                Immediately block all screen access on Arjun's device right now.
+              </p>
+              <button
+                id="lock-btn-arjun"
+                onclick="toggleLock('arjun')"
+                style="
+                  width: 100%;
+                  padding: 12px;
+                  background: var(--red);
+                  border: none;
+                  border-radius: 12px;
+                  color: #fff;
+                  font-size: 13px;
+                  font-weight: 700;
+                  cursor: pointer;
+                  font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                  transition: all 0.2s;
+                  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+                "
+              >
+                🔒 Lock Arjun's device now
+              </button>
+            </div>
+          </div>
+
+          <!-- MEERA PANEL -->
+          <div id="lp-meera" style="display: none">
+            <div id="lock-banner-meera" style="display: none" class="ab ad">
+              🔒 Meera's device is currently locked by you.
+            </div>
+            <div class="card">
+              <div class="card-title">🕒 Daily screen limit — Meera</div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 8px;
+                "
+              >
+                <input
+                  type="range"
+                  min="0"
+                  max="6"
+                  step="0.5"
+                  value="2"
+                  id="meera-limit-slider"
+                  oninput="updateLimitDisplay('meera')"
+                />
+                <span
+                  id="meera-limit-val"
+                  style="
+                    font-size: 18px;
+                    font-weight: 800;
+                    color: var(--accent);
+                    min-width: 48px;
+                    text-align: right;
+                    font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                  "
+                  >2 h</span
+                >
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                Current usage today:
+                <span style="color: var(--green); font-weight: 700">2.4h</span>
+              </div>
+              <button
+                class="action"
+                style="margin-top: 10px"
+                onclick="saveLimitAlert('Meera')"
+              >
+                Save limit →
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-title">📱 App category controls — Meera</div>
+              <div id="app-controls-meera"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">🌙 Night block settings — Meera</div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: 12px;
+                "
+              >
+                <span style="font-size: 13px; color: var(--text2)"
+                  >Enable night block</span
+                >
+                <label class="toggle-sw"
+                  ><input
+                    type="checkbox"
+                    id="night-toggle-meera"
+                    checked
+                    onchange="toggleNightUI('meera')" /><span
+                    class="toggle-knob"
+                  ></span
+                ></label>
+              </div>
+              <div id="night-time-meera">
+                <div
+                  style="
+                    display: flex;
+                    gap: 12px;
+                    align-items: center;
+                    margin-bottom: 8px;
+                  "
+                >
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-size: 11px;
+                        color: var(--text3);
+                        margin-bottom: 4px;
+                      "
+                    >
+                      Block from
+                    </div>
+                    <select
+                      id="night-from-meera"
+                      style="
+                        width: 100%;
+                        padding: 8px 10px;
+                        background: var(--bg);
+                        border: 1.5px solid var(--border);
+                        border-radius: 10px;
+                        font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                        font-size: 13px;
+                        color: var(--text);
+                      "
+                    >
+                      <option value="20">8 PM</option>
+                      <option value="21" selected>9 PM</option>
+                      <option value="22">10 PM</option>
+                    </select>
+                  </div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-size: 11px;
+                        color: var(--text3);
+                        margin-bottom: 4px;
+                      "
+                    >
+                      Until
+                    </div>
+                    <select
+                      id="night-to-meera"
+                      style="
+                        width: 100%;
+                        padding: 8px 10px;
+                        background: var(--bg);
+                        border: 1.5px solid var(--border);
+                        border-radius: 10px;
+                        font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                        font-size: 13px;
+                        color: var(--text);
+                      "
+                    >
+                      <option value="6" selected>6 AM</option>
+                      <option value="7">7 AM</option>
+                      <option value="8">8 AM</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="action" onclick="saveNightAlert('Meera')">
+                  Save night block →
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">🔔 Break reminder — Meera</div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 8px;
+                "
+              >
+                <span style="font-size: 13px; color: var(--text2)"
+                  >Remind every</span
+                >
+                <select
+                  id="break-meera"
+                  style="
+                    padding: 7px 10px;
+                    background: var(--bg);
+                    border: 1.5px solid var(--border);
+                    border-radius: 10px;
+                    font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                    font-size: 13px;
+                    color: var(--text);
+                  "
+                >
+                  <option value="20">20 mins</option>
+                  <option value="30" selected>30 mins</option>
+                  <option value="45">45 mins</option>
+                </select>
+              </div>
+              <button class="action" onclick="saveBreakAlert('Meera')">
+                Save reminder →
+              </button>
+            </div>
+            <div
+              class="card"
+              style="
+                border-color: rgba(220, 38, 38, 0.25);
+                background: rgba(254, 242, 242, 0.4);
+              "
+            >
+              <div class="card-title" style="color: var(--red)">
+                âš¡ Emergency control
+              </div>
+              <p
+                style="
+                  font-size: 12px;
+                  color: var(--text2);
+                  margin-bottom: 12px;
+                "
+              >
+                Immediately block all screen access on Meera's device right now.
+              </p>
+              <button
+                id="lock-btn-meera"
+                onclick="toggleLock('meera')"
+                style="
+                  width: 100%;
+                  padding: 12px;
+                  background: var(--red);
+                  border: none;
+                  border-radius: 12px;
+                  color: #fff;
+                  font-size: 13px;
+                  font-weight: 700;
+                  cursor: pointer;
+                  font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                  transition: all 0.2s;
+                  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+                "
+              >
+                🔒 Lock Meera's device now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lim-c" style="display: none">
+          <div
+            id="child-lock-screen"
+            style="display: none; text-align: center; padding: 32px 16px"
+          >
+            <div style="font-size: 52px; margin-bottom: 12px">🔒</div>
+            <div
+              style="
+                font-size: 18px;
+                font-weight: 800;
+                color: var(--text);
+                font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
+                margin-bottom: 8px;
+              "
+            >
+              Device Locked
+            </div>
+            <div style="font-size: 13px; color: var(--text2)">
+              Your parent has temporarily locked screen access. Please talk to
+              them to unlock.
+            </div>
+          </div>
+          <div id="child-normal-view">
+            <div class="ab aw">
+              Your parent has set screen limits. Contact them to make changes.
+            </div>
+            <div class="lc">
+              <div><div class="ln">Daily limit</div></div>
+              <span
+                class="badge"
+                style="
+                  background: rgba(245, 158, 11, 0.1);
+                  color: var(--amber);
+                  border: 1px solid rgba(245, 158, 11, 0.15);
+                "
+                id="child-daily-limit-badge"
+                >4 h / day</span
+              >
+            </div>
+            <div class="lc" id="child-night-row">
+              <div>
+                <div class="ln">Night block</div>
+                <div class="ls" id="child-night-label">10 PMâ€“6 AM</div>
+              </div>
+              <span
+                class="badge"
+                style="
+                  background: rgba(239, 68, 68, 0.1);
+                  color: var(--red2);
+                  border: 1px solid rgba(239, 68, 68, 0.15);
+                "
+                >Active</span
+              >
+            </div>
+            <div class="lc">
+              <div>
+                <div class="ln">Break reminder</div>
+                <div class="ls" id="child-break-label">Every 45 mins</div>
+              </div>
+              <span
+                class="badge"
+                style="
+                  background: rgba(37, 99, 235, 0.1);
+                  color: var(--accent);
+                  border: 1px solid rgba(37, 99, 235, 0.15);
+                "
+                >On</span
+              >
+            </div>
+            <div class="card" style="margin-top: 12px">
+              <div class="card-title">📱 App access</div>
+              <div id="child-app-status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tc-hist" class="tc">
+        <div style="font-size: 12px; color: var(--text2); margin-bottom: 12px">
+          Last 7 days
+        </div>
+        <div id="hist-list"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="api-client.js"></script>
+    <script>
+// ============================================================
+// EWS Backend Integration — REST API + Firebase dual-write
+// Backend API docs: see api-client.js
+// ============================================================
+
+// EWS_API is defined in api-client.js
+
+// ── Low-level fetch helpers ──────────────────────────────────
+async function ewsPost(path, body) {
+  try {
+    const r = await fetch(EWS_API + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    return await r.json();
+  } catch(e) { console.warn("[EWS]", path, e.message); return null; }
+}
+async function ewsGet(path) {
+  try {
+    const r = await fetch(EWS_API + path);
+    return await r.json();
+  } catch(e) { console.warn("[EWS]", path, e.message); return null; }
+}
+
+// ── Firebase helpers (kept for real-time push) ───────────────
+function getUserRef(user) {
+  if (typeof ref !== 'undefined' && window.db) return ref(window.db, `users/${user}`);
+  return null;
+}
+
+// Write to both backend AND Firebase
+function updateChildData(user, data) {
+  // 1. Backend REST call
+  ewsPost("/api/usage", { child: user, ...data });
+  // 2. Firebase real-time (keeps live push working)
+  try {
+    const userRef = getUserRef(user);
+    if (userRef && typeof set !== 'undefined') {
+      set(userRef, { ...data, lastUpdated: Date.now() }).catch(console.error);
+    }
+  } catch(e) {}
+}
+
+// Listen via Firebase OR fall back to polling
+function listenToChildData(childUser, callback) {
+  // Try Firebase first
+  try {
+    const userRef = getUserRef(childUser);
+    if (userRef && typeof onValue !== 'undefined') {
+      onValue(userRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) callback(data);
+      });
+      return; // Firebase listener attached — done
+    }
+  } catch(e) {}
+  // Fallback: poll backend every 5 seconds
+  let lastHash = null;
+  const timer = setInterval(async () => {
+    const data = await ewsGet(`/api/usage/${childUser}`);
+    if (!data) return;
+    const hash = JSON.stringify(data);
+    if (hash !== lastHash) { lastHash = hash; callback(data); }
+  }, 5000);
+  // Store timer so we can clear it later
+  window._ewsPollers = window._ewsPollers || {};
+  window._ewsPollers[childUser] = timer;
+}
+
+// ── Lock state polling (child view) ─────────────────────────
+function startLockPolling(child) {
+  const timer = setInterval(async () => {
+    const data = await ewsGet(`/api/lock/${child}`);
+    if (!data) return;
+    const childLockKey = child === 'arjun' ? 'arjun' : 'meera';
+    if (data.locked !== lockState[childLockKey]) {
+      lockState[childLockKey] = data.locked;
+      // Update child lock screen
+      const lockScreen = document.getElementById('child-lock-screen');
+      const normalView = document.getElementById('child-normal-view');
+      if (lockScreen && normalView) {
+        lockScreen.style.display = data.locked ? 'block' : 'none';
+        normalView.style.display = data.locked ? 'none' : 'block';
+      }
+      if (data.locked) showToast('🔒 Your device has been locked by parent.', 'warning');
+      else showToast('🔓 Device unlocked by parent.');
+    }
+  }, 3000);
+  window._ewsLockPoller = timer;
+}
+
+// ── Enhanced trackUsage — writes to backend + Firebase ───────
+function trackUsage(minutes) {
+  const mins = Number(minutes) || 0;
+  if (mins <= 0) return;
+  usageTime += mins;
+
+  const activeChild = (role === 'child') ? 'meera' : 'arjun';
+  const userData = {
+    usageTime,
+    unlocks: parseInt(document.getElementById('d-u')?.textContent) || 0,
+    riskScore,
+    nightUsage: getDashboardNightUsage() || 0
+  };
+
+  // Dual-write: backend REST + Firebase
+  updateChildData(activeChild, userData);
+  // Log timeline to backend
+  ewsPost("/api/timeline", { child: activeChild, text: "Used device for " + mins + " mins" });
+
+  localStorage.setItem("usageTime", usageTime);
+  const limitKey = activeChild === 'meera' ? 'meera' : 'arjun';
+  if (usageTime > limits[limitKey] * 60) riskScore += 10;
+  updateRiskScore(riskScore);
+  addToTimeline("Used device for " + mins + " mins");
+  checkSmartAlerts();
+}
+
+// ── Parent dashboard — real-time listener ────────────────────
+function setupRealtimeParentDash() {
+  if (role !== 'parent') return;
+
+  ['arjun', 'meera'].forEach(child => {
+    listenToChildData(child, (data) => {
+      if (data.usageTime !== undefined) {
+        const hours = (data.usageTime / 60).toFixed(1);
+        const tEl = document.getElementById('d-t');
+        if (tEl) tEl.textContent = hours + 'h';
+        const prog = document.getElementById('d-t-progress');
+        if (prog) prog.style.width = Math.min((hours / 8 * 100), 100) + '%';
+      }
+      if (data.unlocks !== undefined) {
+        const uEl = document.getElementById('d-u');
+        if (uEl) uEl.textContent = data.unlocks;
+        const prog = document.getElementById('d-u-progress');
+        if (prog) prog.style.width = Math.min((data.unlocks / 100 * 100), 100) + '%';
+      }
+      if (data.riskScore !== undefined) {
+        const rEl = document.getElementById('d-r');
+        if (rEl) rEl.textContent = data.riskScore + '%';
+        const prog = document.getElementById('d-r-progress');
+        if (prog) prog.style.width = data.riskScore + '%';
+        updateRiskScore(data.riskScore);
+      }
+      calcR();
+    });
+  });
+}
+
+// ── Load limits & app perms from backend on login ────────────
+async function loadBackendSettings() {
+  for (const child of ['arjun', 'meera']) {
+    // Limits
+    const lData = await ewsGet(`/api/limits/${child}`);
+    if (lData && lData.hours) {
+      limits[child] = lData.hours;
+      const slider = document.getElementById(child + '-limit-slider');
+      if (slider) slider.value = lData.hours;
+    }
+    // Lock state
+    const lockData = await ewsGet(`/api/lock/${child}`);
+    if (lockData) lockState[child] = !!lockData.locked;
+    // App permissions
+    const appData = await ewsGet(`/api/apps/${child}`);
+    if (appData && Array.isArray(appData.apps)) {
+      APP_CATS[child] = appData.apps;
+    }
+  }
+  updateChildLimitBadge();
+  saveLimits();
+}
+
+// ── Simulation controls (teen/child demo) ────────────────────
+function addSimControls() {
+  if (role === 'teen' || role === 'child') {
+    const dash = document.getElementById('tc-dash');
+    if (dash && !dash.querySelector('.sim-controls')) {
+      const simDiv = document.createElement('div');
+      simDiv.className = 'sim-controls';
+      simDiv.innerHTML = `
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+          <button onclick="simulateUsage(15)" class="action" style="padding:8px 16px;font-size:12px;">+15min Usage</button>
+          <button onclick="simulateUnlock()" class="action" style="padding:8px 16px;font-size:12px;background:var(--amber);">+1 Unlock</button>
+          <button onclick="simulateRiskUpdate()" class="action" style="padding:8px 16px;font-size:12px;background:var(--red);">Risk +10</button>
+        </div>
+      `;
+      dash.appendChild(simDiv);
+    }
+  }
+}
+
+function simulateUsage(mins) {
+  trackUsage(mins);
+  showToast(`+${mins}min simulated (synced to parent)`);
+}
+
+function simulateUnlock() {
+  const unlocksEl = document.getElementById('d-u');
+  if (unlocksEl) {
+    const current = parseInt(unlocksEl.textContent) || 0;
+    unlocksEl.textContent = current + 1;
+    const child = role === 'child' ? 'meera' : 'arjun';
+    updateChildData(child, { unlocks: current + 1 });
+  }
+  showToast('Unlock simulated (live sync)');
+}
+
+function simulateRiskUpdate() {
+  riskScore = Math.min(100, riskScore + 10);
+  updateRiskScore(riskScore);
+  showToast('Risk updated (live sync)');
+}
+
+// ── Patch doLogin to init backend ────────────────────────────
+const originalDoLogin = doLogin;
+doLogin = function(...args) {
+  originalDoLogin(...args);
+  setTimeout(async () => {
+    await loadBackendSettings();
+    setupRealtimeParentDash();
+    addSimControls();
+    // Child polls for lock state changes
+    if (role === 'teen') startLockPolling('arjun');
+    if (role === 'child') startLockPolling('meera');
+  }, 600);
+};
+
+// Password logic (original)
+      const PASSWORDS = {
+        parent: "parent123",
+        teen: "teen2009",
+        child: "child456",
+      };
+      let pendingLogin = null;
+
+      function askPassword(r, name, email, initials, bg, fg, label) {
+        pendingLogin = { r, name, email, initials, bg, fg, label };
+        const av = document.getElementById("pw-avatar");
+        av.textContent = initials;
+        av.style.background = bg;
+        av.style.color = fg;
+        document.getElementById("pw-title").textContent = name;
+        document.getElementById("pw-input").value = "";
+        document.getElementById("pw-error").style.display = "none";
+        document.getElementById("pw-overlay").style.display = "flex";
+        setTimeout(() => document.getElementById("pw-input").focus(), 100);
+      }
+
+      function submitPw() {
+        const entered = document.getElementById("pw-input").value;
+        const correct = PASSWORDS[pendingLogin.r];
+        if (entered === correct) {
+          const { r, name, email, initials, bg, fg, label } = pendingLogin;
+          closePw();
+          doLogin(r, name, email, initials, bg, fg, label);
+        } else {
+          const err = document.getElementById("pw-error");
+          err.style.display = "block";
+          const inp = document.getElementById("pw-input");
+          inp.style.borderColor = "rgba(239,68,68,0.6)";
+          inp.value = "";
+          inp.focus();
+          setTimeout(() => {
+            inp.style.borderColor = "rgba(255,255,255,0.12)";
+          }, 1500);
+        }
+      }
+
+      function closePw() {
+        document.getElementById("pw-overlay").style.display = "none";
+        pendingLogin = null;
+      }
+
+      function togglePwVis() {
+        const inp = document.getElementById("pw-input");
+        const eye = document.getElementById("pw-eye");
+        if (inp.type === "password") {
+          inp.type = "text";
+          eye.textContent = "🙈";
+        } else {
+          inp.type = "password";
+          eye.textContent = "👁";
+        }
+      }
+
+      let role = "parent",
+        ddOpen = false,
+        pieChart = null;
+      const LIMITS_STORAGE_KEY = "ews_limits";
+      let limits = { arjun: 4, meera: 2 };
+      let usageTime = 0;
+      let riskScore = 0;
+      let timeline = [];
+      const limitCrossNotified = { arjun: false, meera: false };
+      const smartAlertState = {
+        continuousUsageShown: false,
+        nightUsageShown: false,
+        riskTrendShown: false,
+      };
+      const riskScoreHistory = [];
+      let toastTimer = null;
+
+      function loadLimits() {
+        const raw = localStorage.getItem(LIMITS_STORAGE_KEY);
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (typeof parsed.arjun === "number") limits.arjun = parsed.arjun;
+            if (typeof parsed.meera === "number") limits.meera = parsed.meera;
+          }
+        } catch (_) {}
+      }
+
+      function saveLimits() {
+        localStorage.setItem(LIMITS_STORAGE_KEY, JSON.stringify(limits));
+      }
+
+      function updateChildLimitBadge(childOverride) {
+        const badge = document.getElementById("child-daily-limit-badge");
+        if (!badge) return;
+        const child = childOverride || (role === "teen" ? "arjun" : "meera");
+        badge.textContent = `${limits[child]} h / day`;
+      }
+
+      function loadRiskScore() {
+        usageTime = Number(localStorage.getItem("usageTime")) || 0;
+        riskScore = Number(localStorage.getItem("riskScore")) || 0;
+        try {
+          timeline = JSON.parse(localStorage.getItem("timeline")) || [];
+        } catch (_) {
+          timeline = [];
+        }
+      }
+
+      function updateRiskScore(value) {
+        const prevRiskScore = riskScore;
+        const nextScore = Number(value);
+        riskScore = Number.isFinite(nextScore)
+          ? Math.max(0, Math.min(100, Math.round(nextScore)))
+          : 0;
+        localStorage.setItem("riskScore", riskScore);
+        const el = document.getElementById("risk-score-value");
+        if (el) el.textContent = riskScore;
+        if (prevRiskScore !== riskScore) {
+          riskScoreHistory.push(riskScore);
+          if (riskScoreHistory.length > 4) {
+            riskScoreHistory.shift();
+          }
+        }
+        checkSmartAlerts();
+      }
+
+      function getTimelineListEl() {
+        let list = document.getElementById("timeline-list");
+        if (list) return list;
+        const host = document.getElementById("tc-hist");
+        if (!host) return null;
+        const wrap = document.createElement("div");
+        wrap.className = "card";
+        wrap.innerHTML =
+          '<div class="card-title">Activity timeline</div><div id="timeline-list"></div>';
+        host.appendChild(wrap);
+        return document.getElementById("timeline-list");
+      }
+
+      function renderTimeline() {
+        const list = getTimelineListEl();
+        if (!list) return;
+        list.innerHTML = timeline
+          .map(
+            (item) =>
+              `<div class="hr"><span style="font-weight:500;">${item.text}</span><span style="font-size:11px;color:var(--text2);">${item.time}</span></div>`,
+          )
+          .join("");
+      }
+
+      function addToTimeline(text) {
+        const entry = { text, time: new Date().toLocaleTimeString() };
+        timeline.push(entry);
+        localStorage.setItem("timeline", JSON.stringify(timeline));
+        const list = getTimelineListEl();
+        if (list) {
+          list.innerHTML += `<div class="hr"><span style="font-weight:500;">${entry.text}</span><span style="font-size:11px;color:var(--text2);">${entry.time}</span></div>`;
+        }
+      }
+
+      function trackUsage(minutes) {
+        const mins = Number(minutes) || 0;
+        if (mins <= 0) return;
+        usageTime += mins;
+        localStorage.setItem("usageTime", usageTime);
+        if (usageTime > limits.arjun * 60) {
+          riskScore += 10;
+        }
+        updateRiskScore(riskScore);
+        addToTimeline("Used device for " + mins + " mins");
+        checkSmartAlerts();
+      }
+
+      function requestParentNotificationPermission() {
+        if (
+          role !== "parent" ||
+          typeof window === "undefined" ||
+          !("Notification" in window) ||
+          Notification.permission !== "default"
+        ) {
+          return;
+        }
+
+        Notification.requestPermission().catch(() => {});
+      }
+
+      function sendParentNotification(title, message) {
+        if (role !== "parent") return;
+
+        if (typeof window === "undefined" || !("Notification" in window)) {
+          alert(message);
+          return;
+        }
+
+        if (Notification.permission === "granted") {
+          const notification = new Notification(title, { body: message });
+          notification.onclick = () => {
+            window.focus();
+            notification.close();
+          };
+          return;
+        }
+
+        if (Notification.permission === "denied") {
+          alert(message);
+          return;
+        }
+
+        console.log(`[Parent notification] ${title}: ${message}`);
+      }
+
+      function getSmartAlertNightUsage() {
+        if (role === "parent") {
+          const nightEntries = [
+            { label: "Arjun", nightMins: ND.arjun.stats.nightMins },
+            { label: "Meera", nightMins: ND.meera.stats.nightMins },
+          ];
+          return nightEntries.sort((a, b) => b.nightMins - a.nightMins)[0];
+        }
+
+        if (role === "teen") {
+          return { label: "Arjun", nightMins: ND.arjun.stats.nightMins };
+        }
+
+        return { label: "Meera", nightMins: ND.meera.stats.nightMins };
+      }
+
+      function hasRiskTrendIncrease() {
+        if (riskScoreHistory.length < 4) return false;
+
+        return riskScoreHistory
+          .slice(-4)
+          .every((score, index, scores) => index === 0 || score > scores[index - 1]);
+      }
+
+      function checkSmartAlerts() {
+        if (usageTime > 120) {
+          if (!smartAlertState.continuousUsageShown) {
+            showToast(
+              `Warning: Continuous usage crossed ${usageTime} mins. Consider taking a break.`,
+              "warning",
+            );
+            smartAlertState.continuousUsageShown = true;
+          }
+        } else {
+          smartAlertState.continuousUsageShown = false;
+        }
+
+        const { label, nightMins } = getSmartAlertNightUsage();
+        if (nightMins > 60) {
+          if (!smartAlertState.nightUsageShown) {
+            showToast(
+              `Danger: ${label} has ${nightMins} mins of night usage. Sleep may be affected.`,
+              "danger",
+            );
+            smartAlertState.nightUsageShown = true;
+          }
+        } else {
+          smartAlertState.nightUsageShown = false;
+        }
+
+        if (hasRiskTrendIncrease()) {
+          if (!smartAlertState.riskTrendShown) {
+            showToast(
+              "Danger: Risk score increased in 3 consecutive updates. Review activity trends now.",
+              "danger",
+            );
+            smartAlertState.riskTrendShown = true;
+          }
+        } else {
+          smartAlertState.riskTrendShown = false;
+        }
+      }
+
+function notifyLimitCross(child, usedHours) {
+        const overLimit = Number(usedHours) > Number(limits[child]);
+        const childName = child.charAt(0).toUpperCase() + child.slice(1);
+        if (overLimit && !limitCrossNotified[child]) {
+          showToast(
+            `âš ï¸ ${childName} crossed daily limit (${usedHours}h / ${limits[child]}h)`,
+          );
+          if (role === "parent") {
+            sendParentNotification(
+              "Digital Addiction EWS Alert",
+              `âš ï¸ ${childName} exceeded screen time limit (${usedHours}h / ${limits[child]}h)`,
+            );
+          }
+          limitCrossNotified[child] = true;
+        }
+        if (!overLimit) {
+          limitCrossNotified[child] = false;
+        }
+      }
+
+      loadLimits();
+      loadRiskScore();
+      renderTimeline();
+
+      // â”€â”€ Seeded random (date-based — same day = same values) â”€â”€
+      function seededRand(seed) {
+        let s = seed ^ 0x9e3779b9;
+        s = Math.imul(s ^ (s >>> 16), 0x85ebca6b);
+        s = Math.imul(s ^ (s >>> 13), 0xc2b2ae35);
+        return ((s ^ (s >>> 16)) >>> 0) / 0xffffffff;
+      }
+      function makeSeed(offset = 0) {
+        const d = new Date();
+        return (
+          d.getFullYear() * 10000 +
+          (d.getMonth() + 1) * 100 +
+          d.getDate() +
+          offset * 9973
+        );
+      }
+
+      // â”€â”€ History: 7 days, generated fresh each day â”€â”€
+      function genHistory() {
+        const days = [
+          "Today",
+          "Yesterday",
+          "Monday",
+          "Sunday",
+          "Saturday",
+          "Friday",
+          "Thursday",
+        ];
+        const today = new Date();
+        return days.map((label, i) => {
+          const seed = makeSeed(i);
+          const r1 = seededRand(seed);
+          const r2 = seededRand(seed + 1);
+          const r3 = seededRand(seed + 2);
+          // teen profile: higher usage
+          const h = parseFloat((2.5 + r1 * 6).toFixed(1));
+          const u = Math.round(15 + r2 * 80);
+          const risk = Math.round((h / 9) * 60 + (u / 95) * 30 + r3 * 15);
+          const capped = Math.min(risk, 95);
+          const lv = capped >= 70 ? "High" : capped >= 45 ? "Moderate" : "Low";
+          // use actual weekday name for past days
+          const dayDate = new Date(today);
+          dayDate.setDate(today.getDate() - i);
+          const dayName =
+            i === 0
+              ? "Today"
+              : i === 1
+                ? "Yesterday"
+                : dayDate.toLocaleDateString("en-US", { weekday: "long" });
+          return { d: dayName, h, u, r: capped, l: lv };
+        });
+      }
+      const HD = genHistory();
+
+      // â”€â”€ Night data generator â”€â”€
+      function fmt12(h, m) {
+        const ap = h >= 12 ? "PM" : "AM";
+        const hh = h % 12 || 12;
+        return `${hh}:${m.toString().padStart(2, "0")} ${ap}`;
+      }
+
+      function genArjunNight() {
+        const seed = makeSeed(0);
+        const r = (i) => seededRand(seed + i * 7);
+        const APPS = [
+          { name: "Instagram", color: "#a78bfa", type: "Social" },
+          { name: "YouTube", color: "#f87171", type: "Video" },
+          { name: "BGMI (Game)", color: "#ef4444", type: "Gaming" },
+          { name: "WhatsApp", color: "#2dd4bf", type: "Chat" },
+          { name: "Snapchat", color: "#fbbf24", type: "Social" },
+          { name: "Netflix", color: "#f87171", type: "Video" },
+        ];
+        // generate 5-8 sessions between 10PMâ€“2:30AM
+        const sessionCount = 5 + Math.round(r(0) * 3);
+        let timeline = [];
+        let curH = 22,
+          curM = Math.round(r(1) * 30);
+        for (let i = 0; i < sessionCount; i++) {
+          const app = APPS[Math.floor(r(i + 2) * APPS.length)];
+          const dur = 8 + Math.round(r(i + 10) * 45);
+          timeline.push({
+            time: fmt12(curH, curM),
+            app: app.name,
+            dur: dur + " mins",
+            color: app.color,
+            type: app.type,
+          });
+          curM += dur + Math.round(r(i + 20) * 12);
+          while (curM >= 60) {
+            curM -= 60;
+            curH++;
+          }
+          if (curH >= 27) break;
+        }
+        const latestEntry = timeline[timeline.length - 1];
+        const latestH = parseInt(latestEntry.time);
+        const nightMins = timeline.reduce((a, t) => a + parseInt(t.dur), 0);
+        const sessions = timeline.length;
+        const latestTime = latestEntry.time;
+        // heatmap 7 days
+        const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const heatmap = dayNames.map((day, di) => {
+          const ds = makeSeed(di + 1);
+          const h = Array.from({ length: 24 }, (_, hr) => {
+            const v = seededRand(ds + hr * 3);
+            // night hours 22-24, 0-3 â†’ higher chance
+            const isNight = hr >= 22 || hr < 3;
+            if (isNight)
+              return v < 0.3
+                ? 0
+                : v < 0.55
+                  ? 1
+                  : v < 0.75
+                    ? 2
+                    : v < 0.9
+                      ? 3
+                      : 4;
+            if (hr >= 8 && hr <= 20)
+              return v < 0.6 ? 0 : v < 0.8 ? 1 : v < 0.95 ? 2 : 3;
+            return 0;
+          });
+          return { day, h };
+        });
+        // app breakdown
+        const appTotals = { Gaming: 0, Social: 0, Video: 0, Chat: 0 };
+        timeline.forEach((t) => {
+          if (appTotals[t.type] !== undefined)
+            appTotals[t.type] += parseInt(t.dur);
+        });
+        const labels = Object.keys(appTotals).filter((k) => appTotals[k] > 0);
+        const data = labels.map((k) => appTotals[k]);
+        const colorMap = {
+          Gaming: "#ef4444",
+          Social: "#a78bfa",
+          Video: "#f87171",
+          Chat: "#2dd4bf",
+        };
+        const colors = labels.map((k) => colorMap[k]);
+        const alertType = nightMins > 60 ? "ad" : nightMins > 30 ? "aw" : "ao";
+        const alertMsg =
+          nightMins > 60
+            ? `Arjun used phone until ${latestTime} — ${nightMins} mins of night activity detected.`
+            : nightMins > 30
+              ? `Arjun had ${nightMins} mins of late-night usage. Monitor closely.`
+              : `Arjun had only ${nightMins} mins of night activity — acceptable range.`;
+        return {
+          stats: { nightMins, sessions, latestTime },
+          alert: { type: alertType, msg: alertMsg },
+          timeline,
+          heatmap,
+          apps: { labels, data, colors },
+        };
+      }
+
+      function genMeeraNight() {
+        const seed = makeSeed(5);
+        const r = (i) => seededRand(seed + i * 11);
+        const nightMins = r(0) < 0.4 ? 0 : Math.round(5 + r(1) * 20);
+        const sessions = nightMins === 0 ? 0 : 1;
+        const latestTime =
+          nightMins > 0 ? fmt12(22, Math.round(r(2) * 30)) : "—";
+        const timeline =
+          nightMins > 0
+            ? [
+                {
+                  time: fmt12(22, Math.round(r(3) * 20)),
+                  app: "YouTube Kids",
+                  dur: nightMins + " mins",
+                  color: "#f87171",
+                  type: "Video",
+                },
+              ]
+            : [];
+        const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const heatmap = dayNames.map((day, di) => {
+          const ds = makeSeed(di + 10);
+          const h = Array.from({ length: 24 }, (_, hr) => {
+            const v = seededRand(ds + hr * 5);
+            return hr >= 20 && hr < 22 ? (v < 0.2 ? 1 : 0) : 0;
+          });
+          return { day, h };
+        });
+        const alertType = nightMins > 15 ? "aw" : "ao";
+        const alertMsg =
+          nightMins === 0
+            ? "Meera had no night activity — great sleep hygiene!"
+            : nightMins > 15
+              ? `Meera had ${nightMins} mins of night usage. Consider an earlier bedtime.`
+              : `Meera had only ${nightMins} mins of night activity — healthy range.`;
+        return {
+          stats: { nightMins, sessions, latestTime },
+          alert: { type: alertType, msg: alertMsg },
+          timeline,
+          heatmap,
+          apps: {
+            labels: nightMins > 0 ? ["Video"] : [],
+            data: nightMins > 0 ? [nightMins] : [],
+            colors: ["#f87171"],
+          },
+        };
+      }
+
+      const ND = { arjun: genArjunNight(), meera: genMeeraNight() };
+
+      function calculateSleepScore(nightMins) {
+        const safeNightMins = Math.max(0, Number(nightMins) || 0);
+        const rawScore = 100 - safeNightMins * 1.5;
+        const score = Math.max(0, Math.min(100, Math.round(rawScore)));
+
+        if (score >= 80) {
+          return { score, category: "Excellent" };
+        }
+        if (score >= 50) {
+          return { score, category: "Moderate" };
+        }
+        return { score, category: "Poor" };
+      }
+
+      function getSleepCategoryStyles(category) {
+        if (category === "Excellent") {
+          return {
+            background: "rgba(16,185,129,0.12)",
+            color: "var(--green)",
+            border: "1px solid rgba(16,185,129,0.2)",
+          };
+        }
+        if (category === "Moderate") {
+          return {
+            background: "rgba(245,158,11,0.12)",
+            color: "var(--amber)",
+            border: "1px solid rgba(245,158,11,0.2)",
+          };
+        }
+        return {
+          background: "rgba(239,68,68,0.12)",
+          color: "var(--red2)",
+          border: "1px solid rgba(239,68,68,0.2)",
+        };
+      }
+
+      function predictRisk(usageTime, unlocks, nightMins) {
+        const usageHours = Math.max(0, Number(usageTime) || 0) / 60;
+        const safeUnlocks = Math.max(0, Number(unlocks) || 0);
+        const safeNightMins = Math.max(0, Number(nightMins) || 0);
+
+        const usageScore = Math.min(100, (usageHours / 5) * 100);
+        const unlockScore = Math.min(100, (safeUnlocks / 70) * 100);
+        const nightScore = Math.min(100, (safeNightMins / 60) * 100);
+
+        const predictedRiskScore = Math.max(
+          0,
+          Math.min(
+            100,
+            Math.round(
+              usageScore * 0.4 + unlockScore * 0.3 + nightScore * 0.3,
+            ),
+          ),
+        );
+
+        let riskLevel = "Low";
+        if (predictedRiskScore >= 70) {
+          riskLevel = "High";
+        } else if (predictedRiskScore >= 40) {
+          riskLevel = "Moderate";
+        }
+
+        return { predictedRiskScore, riskLevel };
+      }
+
+      function getRiskLevelStyles(level) {
+        if (level === "High") {
+          return {
+            background: "rgba(239,68,68,0.12)",
+            color: "var(--red2)",
+            border: "1px solid rgba(239,68,68,0.2)",
+          };
+        }
+        if (level === "Moderate") {
+          return {
+            background: "rgba(245,158,11,0.12)",
+            color: "var(--amber)",
+            border: "1px solid rgba(245,158,11,0.2)",
+          };
+        }
+        return {
+          background: "rgba(16,185,129,0.12)",
+          color: "var(--green)",
+          border: "1px solid rgba(16,185,129,0.2)",
+        };
+      }
+
+      function getDashboardNightUsage() {
+        if (role === "parent") {
+          return Math.round(
+            (ND.arjun.stats.nightMins + ND.meera.stats.nightMins) / 2,
+          );
+        }
+        return role === "teen" ? ND.arjun.stats.nightMins : ND.meera.stats.nightMins;
+      }
+
+      function updateDashboardSleepScore() {
+        const sleepScoreEl = document.getElementById("d-sleep-score");
+        const sleepCategoryEl = document.getElementById("d-sleep-category");
+        if (!sleepScoreEl || !sleepCategoryEl) return;
+
+        const nightMins = getDashboardNightUsage();
+        const { score, category } = calculateSleepScore(nightMins);
+        const styles = getSleepCategoryStyles(category);
+
+        sleepScoreEl.textContent = score;
+        sleepCategoryEl.textContent = category;
+        sleepCategoryEl.style.background = styles.background;
+        sleepCategoryEl.style.color = styles.color;
+        sleepCategoryEl.style.border = styles.border;
+      }
+
+      function updateDashboardPrediction(usageMinutes, unlocks) {
+        const scoreEl = document.getElementById("d-predict-score");
+        const levelEl = document.getElementById("d-predict-level");
+        if (!scoreEl || !levelEl) return;
+
+        const nightMins = getDashboardNightUsage();
+        const { predictedRiskScore, riskLevel } = predictRisk(
+          usageMinutes,
+          unlocks,
+          nightMins,
+        );
+        const styles = getRiskLevelStyles(riskLevel);
+
+        scoreEl.textContent = `${predictedRiskScore}%`;
+        levelEl.textContent = riskLevel;
+        levelEl.style.background = styles.background;
+        levelEl.style.color = styles.color;
+        levelEl.style.border = styles.border;
+      }
+
+      function show(id) {
+        document
+          .querySelectorAll(".pg")
+          .forEach((p) => p.classList.remove("on"));
+        document.getElementById(id).classList.add("on");
+      }
+      function toggleDD() {
+        ddOpen = !ddOpen;
+        document.getElementById("dd-menu").classList.toggle("open", ddOpen);
+        document.getElementById("chev").classList.toggle("open", ddOpen);
+      }
+      document.addEventListener("click", (e) => {
+        const p = document.getElementById("user-pill"),
+          m = document.getElementById("dd-menu");
+        if (p && m && !p.contains(e.target) && !m.contains(e.target)) {
+          ddOpen = false;
+          m.classList.remove("open");
+          document.getElementById("chev")?.classList.remove("open");
+        }
+      });
+      function switchAcc() {
+        ddOpen = false;
+        document.getElementById("dd-menu").classList.remove("open");
+        show("pg-popup");
+        setTimeout(initGLogin, 50);
+      }
+      function logout() {
+        ddOpen = false;
+        document.getElementById("dd-menu").classList.remove("open");
+        swTab("dash", document.querySelector(".tab"));
+        show("pg-login");
+      }
+      function doLogin(r, name, email, initials, bg, fg, label) {
+        role = r;
+        document.getElementById("ck-email").textContent = email;
+        show("pg-checking");
+        setTimeout(() => {
+          const av = document.getElementById("uav");
+          av.textContent = initials;
+          av.style.background = bg;
+          av.style.color = fg;
+          document.getElementById("uname").textContent = name.split(" ")[0];
+          document.getElementById("dd-name").textContent = name;
+          document.getElementById("dd-email").textContent = email;
+          const rb = document.getElementById("rbadge");
+          rb.textContent = label;
+          rb.style.background = bg;
+          rb.style.color = fg;
+          rb.style.border = `1px solid ${fg}55`;
+          setupDash();
+          buildHist();
+          renderTimeline();
+          seedRiskSliders();
+          calcR();
+          initLimitsPanel();
+          document.getElementById("lim-p").style.display =
+            r === "parent" ? "block" : "none";
+          document.getElementById("lim-c").style.display =
+            r !== "parent" ? "block" : "none";
+          document.getElementById("parent-kids").style.display =
+            r === "parent" ? "block" : "none";
+          document.getElementById("night-tab").style.display =
+            r === "parent" ? "" : "none";
+          renderNight("arjun");
+          show("pg-app");
+          requestParentNotificationPermission();
+        }, 1400);
+      }
+      function setupDash() {
+        const today = HD[0];
+        let t, u, r, lv, c, alertHtml;
+        if (role === "parent") {
+          // parent sees average of all children (use today's generated data scaled down)
+          const avgH = (today.h * 0.8).toFixed(1);
+          const avgU = Math.round(today.u * 0.85);
+          r = Math.round(today.r * 0.85);
+          lv = r >= 70 ? "High" : r >= 45 ? "Moderate" : "Low";
+          c =
+            r >= 70 ? "var(--red)" : r >= 45 ? "var(--amber)" : "var(--green)";
+          t = avgH + "h avg";
+          u = "" + avgU;
+          const arjunH = today.h.toFixed(1);
+          const meeraH = (today.h * 0.4).toFixed(1);
+          notifyLimitCross("arjun", arjunH);
+          notifyLimitCross("meera", meeraH);
+          alertHtml =
+            today.r >= 70
+              ? `<div class="ab ad">Arjun exceeded limit today — ${arjunH}h recorded. Check night monitor.</div>`
+              : today.r >= 45
+                ? `<div class="ab aw">Arjun at ${arjunH}h today — approaching daily limit.</div>`
+                : `<div class="ab ao">Both children within healthy limits today.</div>`;
+        } else if (role === "teen") {
+          t = today.h + "h";
+          u = "" + today.u;
+          r = today.r;
+          notifyLimitCross("arjun", today.h);
+          lv = r >= 70 ? "High" : r >= 45 ? "Moderate" : "Low";
+          c =
+            r >= 70 ? "var(--red)" : r >= 45 ? "var(--amber)" : "var(--green)";
+          alertHtml =
+            r >= 70
+              ? `<div class="ab ad">Screen time is high today (${today.h}h). Take a break!</div>`
+              : r >= 45
+                ? `<div class="ab aw">Screen time is ${today.h}h — ${r}% of daily limit.</div>`
+                : `<div class="ab ao">Usage is within healthy limits today. Keep it up!</div>`;
+        } else {
+          const ch = parseFloat((today.h * 0.4).toFixed(1));
+          const cu = Math.round(today.u * 0.35);
+          r = Math.round(today.r * 0.4);
+          notifyLimitCross("meera", ch);
+          lv = r >= 70 ? "High" : r >= 45 ? "Moderate" : "Low";
+          c =
+            r >= 70 ? "var(--red)" : r >= 45 ? "var(--amber)" : "var(--green)";
+          t = ch + "h";
+          u = "" + cu;
+          alertHtml = `<div class="ab ao">Usage is within healthy limits today.</div>`;
+        }
+        document.getElementById("d-t").textContent = t;
+        document.getElementById("d-u").textContent = u;
+        document.getElementById("d-r").textContent = r + "%";
+        document.getElementById("d-rl").textContent = lv;
+        document.getElementById("d-rl").style.color = c;
+        const f = document.getElementById("d-rf");
+        f.style.width = r + "%";
+        f.style.background = c;
+        document.getElementById("dash-alert").innerHTML = alertHtml;
+        updateDashboardSleepScore();
+        updateDashboardPrediction(parseFloat(t) * 60 || 0, Number(u) || 0);
+      }
+      function buildHist() {
+        const lc = {
+          High: "rgba(239,68,68,0.12)|#f87171|rgba(239,68,68,0.2)",
+          Moderate: "rgba(245,158,11,0.12)|#fbbf24|rgba(245,158,11,0.2)",
+          Low: "rgba(16,185,129,0.12)|#34d399|rgba(16,185,129,0.2)",
+        };
+        document.getElementById("hist-list").innerHTML = HD.map((d) => {
+          const [bg, fg, bd] = (lc[d.l] || lc.Low).split("|");
+          return `<div class="hr"><span style="font-weight:500;">${d.d}</span><span style="color:var(--text2);font-size:12px;">${d.h}h · ${d.u} unlocks</span><span class="badge" style="background:${bg};color:${fg};border:1px solid ${bd};">${d.l}</span></div>`;
+        }).join("");
+      }
+      function hC(v) {
+        return v === 0
+          ? "#f1f5f9"
+          : v === 1
+            ? "rgba(245,158,11,0.25)"
+            : v === 2
+              ? "rgba(245,158,11,0.5)"
+              : v === 3
+                ? "rgba(220,38,38,0.4)"
+                : "rgba(220,38,38,0.75)";
+      }
+      function renderNight(child) {
+        if (pieChart) {
+          pieChart.destroy();
+          pieChart = null;
+        }
+        const d = ND[child];
+        const tl = d.timeline
+          .map(
+            (t) =>
+              `<div class="tl-row"><span class="tl-time">${t.time}</span><div class="tl-dot" style="background:${t.color};box-shadow:0 0 6px ${t.color}55;"></div><div><div class="tl-app">${t.app}</div><div class="tl-dur">${t.dur} · <span class="badge" style="background:${t.color}22;color:${t.color};border:1px solid ${t.color}44;font-size:9px;">${t.type}</span></div></div></div>`,
+          )
+          .join("");
+        const hm = d.heatmap
+          .map(
+            (row) =>
+              `<div class="heat-row"><span style="font-size:10px;color:var(--text2);min-width:32px;font-family:'Plus Jakarta Sans',sans-serif;">${row.day}</span><div class="heat-bars">${row.h
+                .map((v, i) => {
+                  const n = i >= 22 || i < 6;
+                  return `<div class="hb" style="background:${n && v > 0 ? hC(v) : n ? "rgba(37,99,235,0.05)" : hC(v)};${n ? "outline:1px solid rgba(37,99,235,0.1);outline-offset:-1px;" : ""}"></div>`;
+                })
+                .join("")}</div></div>`,
+          )
+          .join("");
+        document.getElementById("night-content").innerHTML = `
+    <div class="ctabs"><div class="ctab ${child === "arjun" ? "on" : ""}" onclick="renderNight('arjun')"><div class="cn">Arjun</div><div class="cs">Teen · 15 yrs</div></div><div class="ctab ${child === "meera" ? "on" : ""}" onclick="renderNight('meera')"><div class="cn">Meera</div><div class="cs">Child · 9 yrs</div></div></div>
+    <div class="ab ${d.alert.type}">${d.alert.msg}</div>
+    <div class="sg"><div class="sc"><div class="sv">${d.stats.nightMins}m</div><div class="sl">Night usage</div></div><div class="sc"><div class="sv">${d.stats.sessions}</div><div class="sl">Sessions</div></div><div class="sc"><div class="sv" style="font-size:14px;">${d.stats.latestTime}</div><div class="sl">Latest</div></div></div>
+    <div class="card"><div class="card-title">Last night — app timeline</div>${tl}</div>
+    <div class="card"><div class="card-title">7-day activity heatmap</div>
+      <div style="display:flex;gap:3px;padding-left:36px;margin-bottom:5px;">${["12 AM", "6 AM", "12 PM", "6 PM", "12 AM"].map((t) => `<span style="font-size:9px;color:var(--text3);flex:1;text-align:center;">${t}</span>`).join("")}</div>
+      ${hm}
+      <div style="display:flex;align-items:center;gap:5px;margin-top:8px;font-size:10px;color:var(--text3);"><span>Less</span>${["#f1f5f9", "rgba(245,158,11,0.25)", "rgba(245,158,11,0.5)", "rgba(220,38,38,0.4)", "rgba(220,38,38,0.75)"].map((c) => `<div style="width:10px;height:10px;border-radius:2px;background:${c};border:1px solid #e2e5ea;"></div>`).join("")}<span>More</span></div>
+    </div>
+    <div class="card"><div class="card-title">Night usage by app</div>
+      <div id="pie-lg" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:11px;color:var(--text2);"></div>
+      <div style="position:relative;width:100%;height:170px;"><canvas id="pie-c" role="img" aria-label="Night app usage ${child}">${d.apps.labels.join(", ")}</canvas></div>
+    </div>`;
+        const lg = document.getElementById("pie-lg");
+        d.apps.labels.forEach((l, i) => {
+          lg.innerHTML += `<span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:${d.apps.colors[i]};display:inline-block;"></span>${l} — ${d.apps.data[i]}m</span>`;
+        });
+        setTimeout(() => {
+          const ctx = document.getElementById("pie-c");
+          if (ctx)
+            pieChart = new Chart(ctx, {
+              type: "doughnut",
+              data: {
+                labels: d.apps.labels,
+                datasets: [
+                  {
+                    data: d.apps.data,
+                    backgroundColor: d.apps.colors,
+                    borderWidth: 3,
+                    borderColor: "#ffffff",
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                cutout: "65%",
+              },
+            });
+        }, 50);
+      }
+      // ---- PARENT CONTROLS ----
+      const APP_CATS = {
+        arjun: [
+          {
+            id: "social",
+            icon: "📸",
+            name: "Social Media",
+            sub: "Instagram, Snapchat, TikTok",
+            color: "rgba(167,139,250,0.15)",
+            allowed: true,
+          },
+          {
+            id: "gaming",
+            icon: "🎮",
+            name: "Gaming",
+            sub: "BGMI, Ludo King, etc.",
+            color: "rgba(239,68,68,0.1)",
+            allowed: true,
+          },
+          {
+            id: "video",
+            icon: "▶️",
+            name: "Video Streaming",
+            sub: "YouTube, Netflix, etc.",
+            color: "rgba(248,113,113,0.1)",
+            allowed: true,
+          },
+          {
+            id: "chat",
+            icon: "💬",
+            name: "Chat & Messaging",
+            sub: "WhatsApp, Telegram",
+            color: "rgba(45,212,191,0.1)",
+            allowed: true,
+          },
+        ],
+        meera: [
+          {
+            id: "social",
+            icon: "📸",
+            name: "Social Media",
+            sub: "Instagram, TikTok",
+            color: "rgba(167,139,250,0.15)",
+            allowed: false,
+          },
+          {
+            id: "gaming",
+            icon: "🎮",
+            name: "Gaming",
+            sub: "Educational games only",
+            color: "rgba(239,68,68,0.1)",
+            allowed: true,
+          },
+          {
+            id: "video",
+            icon: "▶️",
+            name: "Video (Kids)",
+            sub: "YouTube Kids only",
+            color: "rgba(248,113,113,0.1)",
+            allowed: true,
+          },
+          {
+            id: "chat",
+            icon: "💬",
+            name: "Chat & Messaging",
+            sub: "WhatsApp, Telegram",
+            color: "rgba(45,212,191,0.1)",
+            allowed: false,
+          },
+        ],
+      };
+      const lockState = { arjun: false, meera: false };
+
+      function buildAppControls(child) {
+        const cats = APP_CATS[child];
+        document.getElementById("app-controls-" + child).innerHTML = cats
+          .map(
+            (c) => `
+    <div class="app-ctrl-row">
+      <div class="app-ctrl-info">
+        <div class="app-ctrl-icon" style="background:${c.color};">${c.icon}</div>
+        <div><div class="app-ctrl-name">${c.name}</div><div class="app-ctrl-sub">${c.sub}</div></div>
+      </div>
+      <label class="toggle-sw">
+        <input type="checkbox" id="app-${child}-${c.id}" ${c.allowed ? "checked" : ""} onchange="updateChildAppView()">
+        <span class="toggle-knob"></span>
+      </label>
+    </div>`,
+          )
+          .join("");
+      }
+
+      function buildChildAppStatus() {
+        // show for teen/child login — reflect arjun's settings
+        const cats = APP_CATS[role === "teen" ? "arjun" : "meera"];
+        document.getElementById("child-app-status").innerHTML = cats
+          .map(
+            (c) => `
+    <div class="app-ctrl-row">
+      <div class="app-ctrl-info">
+        <div class="app-ctrl-icon" style="background:${c.color};">${c.icon}</div>
+        <div><div class="app-ctrl-name">${c.name}</div></div>
+      </div>
+      <span class="badge" style="background:${c.allowed ? "rgba(16,185,129,0.1)" : "rgba(220,38,38,0.1)"};color:${c.allowed ? "var(--green)" : "var(--red2)"};border:1px solid ${c.allowed ? "rgba(16,185,129,0.2)" : "rgba(220,38,38,0.2)"};">${c.allowed ? "Allowed" : "Blocked"}</span>
+    </div>`,
+          )
+          .join("");
+      }
+
+      function onBlockedAppOpen() {
+        updateRiskScore(riskScore + 20);
+        addToTimeline("Tried to open blocked app");
+      }
+
+      function updateChildAppView() {
+        ["arjun", "meera"].forEach((child) => {
+          APP_CATS[child].forEach((cat) => {
+            const cb = document.getElementById(`app-${child}-${cat.id}`);
+            if (cb) cat.allowed = cb.checked;
+          });
+        });
+        if (role !== "parent") {
+          buildChildAppStatus();
+          const activeChild = role === "teen" ? "arjun" : "meera";
+          const hasBlocked = APP_CATS[activeChild].some((cat) => !cat.allowed);
+          if (hasBlocked) onBlockedAppOpen();
+        }
+      }
+
+      function lpSwitch(child) {
+        ["arjun", "meera"].forEach((c) => {
+          document.getElementById("lp-" + c).style.display =
+            c === child ? "block" : "none";
+          document
+            .getElementById("lp-tab-" + c)
+            .classList.toggle("on", c === child);
+        });
+      }
+
+      function updateLimitDisplay(child) {
+        const v = document.getElementById(child + "-limit-slider").value;
+        document.getElementById(child + "-limit-val").textContent = v + " h";
+      }
+
+      function toggleNightUI(child) {
+        const on = document.getElementById("night-toggle-" + child).checked;
+        document.getElementById("night-time-" + child).style.display = on
+          ? "block"
+          : "none";
+      }
+
+      function toggleLock(child) {
+        lockState[child] = !lockState[child];
+        const btn = document.getElementById("lock-btn-" + child);
+        const banner = document.getElementById("lock-banner-" + child);
+        // Persist to backend so child polls and reacts in real-time
+        ewsPost("/api/lock", { child, locked: lockState[child] });
+        if (lockState[child]) {
+          btn.textContent =
+            "ðŸ”“ Unlock " +
+            child.charAt(0).toUpperCase() +
+            child.slice(1) +
+            "'s device";
+          btn.style.background = "var(--green)";
+          btn.style.boxShadow = "0 2px 10px rgba(5,150,105,0.3)";
+          banner.style.display = "flex";
+          showToast(
+            "ðŸ”’ " +
+              child.charAt(0).toUpperCase() +
+              child.slice(1) +
+              "'s device locked!",
+          );
+        } else {
+          btn.textContent =
+            "ðŸ”’ Lock " +
+            child.charAt(0).toUpperCase() +
+            child.slice(1) +
+            "'s device now";
+          btn.style.background = "var(--red)";
+          btn.style.boxShadow = "0 2px 10px rgba(220,38,38,0.3)";
+          banner.style.display = "none";
+          showToast(
+            "ðŸ”“ " +
+              child.charAt(0).toUpperCase() +
+              child.slice(1) +
+              "'s device unlocked.",
+          );
+        }
+        // update child view
+        if (
+          (role === "teen" && child === "arjun") ||
+          (role === "child" && child === "meera")
+        ) {
+          document.getElementById("child-lock-screen").style.display =
+            lockState[child] ? "block" : "none";
+          document.getElementById("child-normal-view").style.display =
+            lockState[child] ? "none" : "block";
+        }
+      }
+
+      function saveLimitAlert(name) {
+        const child = name.toLowerCase();
+        const slider = document.getElementById(child + "-limit-slider");
+        if (!slider || limits[child] === undefined) return;
+        limits[child] = Number(slider.value);
+        saveLimits();
+        updateChildLimitBadge(child);
+        // Persist to backend
+        ewsPost("/api/limits", { child, hours: limits[child] });
+        showToast("✅ " + name + "'s daily limit saved!");
+      }
+      function saveNightAlert(name) {
+        const child = name.toLowerCase();
+        const enabled = document.getElementById("night-toggle-" + child)?.checked ?? true;
+        const from = parseInt(document.getElementById("night-from-" + child)?.value) || 21;
+        const to   = parseInt(document.getElementById("night-to-"   + child)?.value) || 6;
+        // Persist to backend
+        ewsPost("/api/night", { child, enabled, from, to });
+        showToast("🌙 Night block updated for " + name + "!");
+      }
+      function saveBreakAlert(name) {
+        const child = name.toLowerCase();
+        const minutes = parseInt(document.getElementById("break-" + child)?.value) || 30;
+        // Persist to backend
+        ewsPost("/api/break", { child, minutes });
+        showToast("🔔 Break reminder saved for " + name + "!");
+      }
+
+      function showToast(msg, type = "default") {
+        const t = document.getElementById("toast");
+        if (!t) return;
+        if (toastTimer) clearTimeout(toastTimer);
+        t.textContent = msg;
+        t.classList.remove("warning", "danger");
+        if (type === "warning" || type === "danger") {
+          t.classList.add(type);
+        }
+        t.classList.add("show");
+        toastTimer = setTimeout(() => {
+          t.classList.remove("show", "warning", "danger");
+        }, 2500);
+      }
+
+      function initLimitsPanel() {
+        buildAppControls("arjun");
+        buildAppControls("meera");
+        ["arjun", "meera"].forEach((child) => {
+          const slider = document.getElementById(child + "-limit-slider");
+          if (!slider) return;
+          slider.value = limits[child];
+          updateLimitDisplay(child);
+        });
+        if (role !== "parent") {
+          buildChildAppStatus();
+          updateChildLimitBadge();
+        }
+      }
+      // ---- END PARENT CONTROLS ----
+
+      // ---- GOOGLE LOGIN FLOW ----
+      const G_ACCOUNTS = {
+        "priya.murugan@gmail.com": {
+          role: "parent",
+          name: "Priya Murugan",
+          initials: "PM",
+          bg: "rgba(96,165,250,0.2)",
+          fg: "#60a5fa",
+          label: "Parent",
+          password: "parent123",
+          avBg: "#e8f0fe",
+          avFg: "#1a73e8",
+        },
+        "arjun.m2009@gmail.com": {
+          role: "teen",
+          name: "Arjun Murugan",
+          initials: "AM",
+          bg: "rgba(167,139,250,0.2)",
+          fg: "#a78bfa",
+          label: "Teen",
+          password: "teen2009",
+          avBg: "#f3e8ff",
+          avFg: "#7c3aed",
+        },
+        "meera.murugan@gmail.com": {
+          role: "child",
+          name: "Meera Murugan",
+          initials: "MM",
+          bg: "rgba(45,212,191,0.2)",
+          fg: "#2dd4bf",
+          label: "Child",
+          password: "child456",
+          avBg: "#d1fae5",
+          avFg: "#059669",
+        },
+      };
+      let gCurrentAccount = null;
+
+      // Float label effect
+      function setupFloatLabel(inputId, labelId) {
+        const inp = document.getElementById(inputId);
+        const lbl = document.getElementById(labelId);
+        if (!inp || !lbl) return;
+        const update = () => {
+          if (inp.value.length > 0) {
+            lbl.style.top = "6px";
+            lbl.style.fontSize = "11px";
+            lbl.style.transform = "none";
+          } else {
+            lbl.style.top = "50%";
+            lbl.style.fontSize = "16px";
+            lbl.style.transform = "translateY(-50%)";
+          }
+        };
+        inp.addEventListener("input", update);
+        inp.addEventListener("focus", () => {
+          lbl.style.top = "6px";
+          lbl.style.fontSize = "11px";
+          lbl.style.transform = "none";
+        });
+        inp.addEventListener("blur", update);
+      }
+
+      function initGLogin() {
+        // reset to account picker step
+        document.getElementById("g-step-email").style.display = "block";
+        document.getElementById("g-step-pw").style.display = "none";
+      }
+
+      function pickAccount(email) {
+        const err = document.getElementById("g-email-err");
+        gCurrentAccount = G_ACCOUNTS[email];
+        if (!gCurrentAccount) return;
+        // fill password step
+        document.getElementById("g-acc-av").textContent =
+          gCurrentAccount.initials;
+        document.getElementById("g-acc-av").style.background =
+          gCurrentAccount.avBg;
+        document.getElementById("g-acc-av").style.color = gCurrentAccount.avFg;
+        document.getElementById("g-acc-name").textContent =
+          gCurrentAccount.name;
+        document.getElementById("g-welcome-email").textContent = email;
+        document.getElementById("g-pw-input").value = "";
+        document.getElementById("g-pw-err").style.display = "none";
+        const pwLbl = document.getElementById("g-pw-label");
+        pwLbl.style.top = "50%";
+        pwLbl.style.fontSize = "16px";
+        pwLbl.style.transform = "translateY(-50%)";
+        // switch steps
+        document.getElementById("g-step-email").style.display = "none";
+        document.getElementById("g-step-pw").style.display = "block";
+        setTimeout(() => {
+          document.getElementById("g-pw-input").focus();
+          setupFloatLabel("g-pw-input", "g-pw-label");
+        }, 100);
+      }
+
+      function gPwBack() {
+        document.getElementById("g-step-pw").style.display = "none";
+        document.getElementById("g-step-email").style.display = "block";
+      }
+
+      function gPwNext() {
+        const pw = document.getElementById("g-pw-input").value;
+        if (!gCurrentAccount || pw !== gCurrentAccount.password) {
+          document.getElementById("g-pw-err").style.display = "block";
+          document.getElementById("g-pw-input").style.borderColor = "#d93025";
+          document.getElementById("g-pw-input").style.borderWidth = "2px";
+          return;
+        }
+        document.getElementById("g-pw-err").style.display = "none";
+        const a = gCurrentAccount;
+        const email = document.getElementById("g-welcome-email").textContent;
+        doLogin(a.role, a.name, email, a.initials, a.bg, a.fg, a.label);
+      }
+
+      function toggleGPwVis() {
+        const inp = document.getElementById("g-pw-input");
+        const eye = document.getElementById("g-pw-eye");
+        if (inp.type === "password") {
+          inp.type = "text";
+          eye.textContent = "ðŸ™ˆ";
+        } else {
+          inp.type = "password";
+          eye.textContent = "ðŸ‘";
+        }
+      }
+      // ---- END GOOGLE LOGIN FLOW ----
+
+      function seedRiskSliders() {
+        const today = HD[0];
+        const seed = makeSeed(0);
+        const lateNight = Math.round(seededRand(seed + 50) * 50);
+        const social = Math.round(seededRand(seed + 51) * 60 + 10);
+        const gaming = Math.round(seededRand(seed + 52) * 40 + 5);
+        document.getElementById("r1").value = Math.min(today.h, 12);
+        document.getElementById("r2").value = Math.min(today.u, 150);
+        document.getElementById("r3").value = lateNight;
+        document.getElementById("r4").value = social;
+        document.getElementById("r5").value = gaming;
+      }
+      function calcR() {
+        const s = +document.getElementById("r1").value,
+          u = +document.getElementById("r2").value,
+          n = +document.getElementById("r3").value,
+          so = +document.getElementById("r4").value,
+          g = +document.getElementById("r5").value;
+        ["r1", "r2", "r3", "r4", "r5"].forEach((id, i) => {
+          document.getElementById("v" + (i + 1)).textContent = [s, u, n, so, g][
+            i
+          ];
+        });
+        const targetUsageMinutes = Math.round(s * 60);
+        if (targetUsageMinutes > usageTime) {
+          trackUsage(targetUsageMinutes - usageTime);
+        } else {
+          updateRiskScore(riskScore);
+        }
+        let age = "Adult",
+          conf = 70;
+        if (s >= 7 && g >= 40 && n >= 30) {
+          age = "Child/Teen";
+          conf = 91;
+        } else if (n >= 35 && so + g >= 60) {
+          age = "Teen";
+          conf = 84;
+        }
+        const lv = riskScore >= 70 ? "High" : riskScore >= 45 ? "Moderate" : "Low";
+        const [abg, afg, abc] =
+          riskScore >= 70
+            ? ["rgba(239,68,68,0.1)", "#f87171", "rgba(239,68,68,0.2)"]
+            : riskScore >= 45
+              ? ["rgba(245,158,11,0.1)", "#fbbf24", "rgba(245,158,11,0.2)"]
+              : ["rgba(16,185,129,0.1)", "#34d399", "rgba(16,185,129,0.2)"];
+        const bc =
+          riskScore >= 70
+            ? "var(--red)"
+            : riskScore >= 45
+              ? "var(--amber)"
+              : "var(--green)";
+        const tip =
+          riskScore >= 70
+            ? "High risk — set strict daily limits and enable night block immediately."
+            : riskScore >= 45
+              ? "Moderate risk — reduce late-night usage and set daily screen limits."
+              : "Healthy usage! Keep monitoring weekly.";
+        document.getElementById("risk-out").innerHTML =
+          `<div class="sg" style="grid-template-columns:1fr 1fr;margin-bottom:12px;"><div class="sc"><div class="sv"><span id="risk-score-value">${riskScore}</span>%</div><div class="sl">Risk score</div></div><div class="sc"><span class="badge" style="background:${abg};color:${afg};border:1px solid ${abc};font-size:13px;">${lv}</span><div class="sl" style="margin-top:5px;">Level</div></div></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="font-size:12px;color:var(--text2);">Auto-detected:</span><span class="badge" style="background:rgba(108,99,255,0.12);color:var(--accent2);border:1px solid rgba(108,99,255,0.25);">${age}</span><span style="font-size:10px;color:var(--text3);">${conf}% confident</span></div><div class="rb"><div class="rf" style="width:${riskScore}%;background:${bc};"></div></div><div class="ab ${riskScore >= 70 ? "ad" : riskScore >= 45 ? "aw" : "ao"}" style="margin-top:12px;">${tip}</div>`;
+        document.getElementById("risk-score-value").textContent = riskScore;
+      }
+      // NEW UI INTERACTIONS
+      function initIcons() {
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons({
+            attrs: { class: 'lucide w-5 h-5' }
+          });
+        }
+      }
+
+      let sidebarOpen = false;
+
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('open');
+        sidebarOpen = !sidebarOpen;
+      }
+
+      function toggleNotifs() {
+        const dropdown = document.getElementById('notif-dropdown');
+        dropdown.classList.toggle('open');
+      }
+
+      // Enhanced swTab for sidebar
+      function swTab(id, el) {
+        document
+          .querySelectorAll(".tc")
+          .forEach((t) => t.classList.remove("on"));
+        document
+          .querySelectorAll(".tab, .sidebar-item")
+          .forEach((t) => t.classList.remove("on", "active"));
+        document.getElementById("tc-" + id).classList.add("on");
+        
+        // Update sidebar active
+        document.querySelectorAll('.sidebar-item[data-tab="' + id + '"]')
+          .forEach(item => item.classList.add('active'));
+        
+        if (el) {
+          if (el.classList.contains('tab')) el.classList.add("on");
+          else el.classList.add("active");
+        }
+        
+        // Close mobile sidebar and notifs
+        if (window.innerWidth <= 1024) {
+          document.getElementById('sidebar').classList.remove('open');
+        }
+        document.getElementById('notif-dropdown').classList.remove('open');
+      }
+
+      // Init on DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          initIcons();
+        });
+      } else {
+        initIcons();
+      }
+
+      // Smart Notification Navigation
+      function handleNotifClick(item) {
+        if (role !== 'parent') return; // Parent only
+        
+        const tab = item.dataset.tab;
+        const scrollTarget = item.dataset.scroll;
+        const dropdown = document.getElementById('notif-dropdown');
+        
+        // Close dropdown
+        dropdown.classList.remove('open');
+        
+        // Switch tab
+        swTab(tab);
+        
+        // Scroll to target (delay for tab transition)
+        setTimeout(() => {
+          if (scrollTarget) {
+            const targetEl = document.getElementById(scrollTarget);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              
+              // Highlight
+              targetEl.classList.add('notif-highlight');
+              setTimeout(() => {
+                targetEl.classList.remove('notif-highlight');
+              }, 2000);
+            }
+          }
+        }, 300);
+      }
+
+      // Close dropdowns on outside click
+      document.addEventListener('click', function(e) {
+        const notifBell = document.getElementById('notif-bell');
+        const notifDrop = document.getElementById('notif-dropdown');
+        if (notifBell && notifDrop && !notifBell.contains(e.target) && !notifDrop.contains(e.target)) {
+          notifDrop.classList.remove('open');
+        }
+      });
+
+      calcR();
+
+
+
+    </script>
+  </body>
+
+</html>
